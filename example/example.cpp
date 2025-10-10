@@ -12,6 +12,7 @@ void stdout_logger_example();
 void basic_example();
 void rotating_example();
 void daily_example();
+void minutely_example();
 void callback_example();
 void async_example();
 void binary_example();
@@ -72,6 +73,7 @@ int main(int, char *[]) {
         basic_example();
         rotating_example();
         daily_example();
+        minutely_example();
         callback_example();
         async_example();
         binary_example();
@@ -132,6 +134,19 @@ void rotating_example() {
 void daily_example() {
     // Create a daily logger - a new file is created every day on 2:30am.
     auto daily_logger = spdlog::daily_logger_mt("daily_logger", "logs/daily.txt", 2, 30);
+}
+
+#include "spdlog/sinks/minutely_file_sink.h"
+void minutely_example() {
+    // Create a minutely logger - a new file is created every minute.
+    auto minutely_logger = spdlog::minutely_logger_mt("minutely_logger", "logs/minutely.txt");
+    minutely_logger->set_level(spdlog::level::trace);
+    minutely_logger->error("Some error message");
+    minutely_logger->warn("Some warning message");
+    minutely_logger->info("Some info message");
+    minutely_logger->debug("Some debug message");
+    minutely_logger->trace("Some trace message");
+    minutely_logger->flush();
 }
 
 #include "spdlog/sinks/callback_sink.h"
